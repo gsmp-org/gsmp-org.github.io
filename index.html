@@ -192,6 +192,7 @@
   .welcome-pill{gap:7px; color:var(--text);}
   .welcome-pill::before{content:""; width:18px; height:8px; background:linear-gradient(90deg,#e95b5b 0 16%,#f0a43c 16% 33%,#f5d45c 33% 50%,#69b86a 50% 67%,#59a9d6 67% 84%,#9a78c4 84%); border-radius:1px;}
   .dot{width:7px; height:7px; border-radius:50%; background:var(--grass-bright); box-shadow:0 0 8px var(--grass-bright);}
+  .dot.offline{background:#e5534b; box-shadow:0 0 8px #e5534b; animation:none;}
   @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.4;}}
   .dot{animation:pulse 2s ease-in-out infinite;}
 
@@ -410,29 +411,6 @@
   .chat-log .msg{color:#d8d3ca;}
   .chat-log .sep{color:var(--text-faint); opacity:0.5; margin:8px 0; display:block; border-top:1px dashed var(--border);}
 
-  /* ---------- Donate ---------- */
-  #donate{
-    background:linear-gradient(160deg, #211a10 0%, #171418 60%);
-    border-top:2px solid rgba(240,180,41,0.25);
-    border-bottom:2px solid rgba(240,180,41,0.25);
-  }
-  .donate-inner{max-width:760px; margin:0 auto; text-align:center;}
-  .donate-inner .eyebrow{justify-content:center;}
-  .donate-inner .eyebrow::before{background:var(--gold-bright);}
-  .donate-inner .eyebrow{color:var(--gold-bright);}
-  .donate-inner p{color:var(--text-muted); font-size:16.5px; max-width:600px; margin:0 auto 30px;}
-  .pledge-badges{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin:34px 0;}
-  .pledge-badge{
-    display:flex; align-items:center; gap:10px;
-    padding:12px 18px;
-    border:1px solid rgba(240,180,41,0.35);
-    background:rgba(240,180,41,0.06);
-    border-radius:var(--radius);
-    font-size:13.5px; color:var(--gold-bright);
-    font-family:var(--mono);
-  }
-  .donate-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
-  .donate-note{margin-top:20px; font-size:13px; color:var(--text-faint);}
 
   /* ---------- Footer ---------- */
   footer{padding:56px 0 34px; border-top:1px solid var(--border);}
@@ -497,11 +475,10 @@
         <li><a href="#features" data-i18n="nav.features">Features</a></li>
         <li><a href="#economy" data-i18n="nav.economy">Economy</a></li>
         <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
-        <li><a href="#donate" data-i18n="nav.donate">Donate</a></li>
       </ul>
       <div style="display:flex; align-items:center; gap:14px;">
         <div class="status-pill welcome-pill" data-i18n="pill.lgbtq">LGBTQ+ Friendly</div>
-        <div class="status-pill"><span class="dot"></span> <span data-i18n="pill.online">Server Online</span></div>
+        <div class="status-pill"><span class="dot offline"></span> <span data-i18n="pill.offline">Server Offline</span></div>
         <div class="lang-switch" data-lang-switch></div>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" data-i18n-attr="aria-label:ui.nav">☰</button>
       </div>
@@ -732,26 +709,6 @@
   </div>
 </section>
 
-<!-- ---------- DONATE ---------- -->
-<section class="section" id="donate">
-  <div class="wrap donate-inner">
-    <div class="eyebrow" data-i18n="don.eyebrow">Keep the server running</div>
-    <h2 class="section-title" data-i18n="don.title">Support gSMP</h2>
-    <p data-i18n="don.p">gSMP is entirely self-funded by the owner - no player has ever paid for an advantage, and that's never going to change. But high-end hardware, hosting, backups, and day-to-day management cost real money every month. If you'd like to help cover those costs, it's always appreciated. It's never required.</p>
-
-    <div class="pledge-badges">
-      <div class="pledge-badge" data-i18n="don.b1">💰 100% goes to server & hosting costs</div>
-      <div class="pledge-badge" data-i18n="don.b2">🛡 No ranks, no perks, no pay-to-win</div>
-      <div class="pledge-badge" data-i18n="don.b3">♥ Purely optional - just gratitude in return</div>
-    </div>
-
-    <div class="donate-actions">
-      <a href="donate.html" class="btn btn-gold" data-i18n="don.btn">💛 Donate to gSMP</a>
-      <a href="#about" class="btn btn-outline" data-i18n="don.pledge">Read our no-P2W pledge</a>
-    </div>
-  </div>
-</section>
-
 <!-- ---------- FOOTER ---------- -->
 <footer>
   <div class="wrap">
@@ -779,7 +736,6 @@
         </div>
         <div class="footer-col">
           <h4 data-i18n="foot.support">Support</h4>
-          <a href="#donate" data-i18n="nav.donate">Donate</a>
           <a href="#" data-i18n="foot.rules">Rules</a>
           <a href="#" data-i18n="foot.contact">Contact</a>
         </div>
