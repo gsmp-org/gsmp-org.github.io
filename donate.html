@@ -120,6 +120,17 @@
   .lang-menu button:hover{background:var(--bg-panel-2);color:var(--grass-bright);}
   .lang-menu button[aria-checked="true"]{color:var(--grass-bright);}
   .lang-menu button[aria-checked="true"]::after{content:"✓";}
+
+  .notice-bar{position:fixed;top:0;left:0;right:0;z-index:200;padding:9px 16px;background:#b3261e;color:#fff;text-align:center;font:600 14px var(--body);line-height:1.4;box-shadow:0 2px 0 rgba(0,0,0,.35);}
+  .notice-bar strong{font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;margin-right:6px;}
+  .notice-modal{display:none;position:fixed;inset:0;z-index:400;place-items:center;padding:24px;background:rgba(10,10,13,.85);backdrop-filter:blur(6px);}
+  .notice-modal.open{display:grid;}
+  .notice-panel{width:min(520px,100%);padding:32px;background:var(--bg-panel);border:2px solid #b3261e;box-shadow:8px 8px 0 rgba(0,0,0,.4);text-align:center;}
+  .notice-kicker{margin-bottom:10px;color:#ff8a80;font:12px var(--mono);letter-spacing:2px;text-transform:uppercase;}
+  .notice-panel h2{font-size:30px;margin-bottom:12px;}
+  .notice-panel p{color:var(--text-muted);font-size:16px;line-height:1.6;margin-bottom:24px;}
+  .notice-ok{padding:12px 28px;border:0;background:var(--grass-bright);color:#10140c;font:700 15px var(--body);cursor:pointer;}
+  .notice-ok:hover{filter:brightness(1.1);}
 </style>
 <style>
 </style>
@@ -206,6 +217,34 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeModals();
   });
+</script>
+
+<div class="notice-modal" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="notice-panel">
+    <div class="notice-kicker" data-i18n="notice.kicker">Important announcement</div>
+    <h2 id="noticeTitle" data-i18n="notice.title">Server shutdown notice</h2>
+    <p data-i18n="notice.body">The server is shutting down as of September 1, 2026. Thank you to everyone who played and made this world what it was.</p>
+    <button class="notice-ok" type="button" id="noticeOk" data-i18n="notice.ok">Continue to site</button>
+  </div>
+</div>
+<script>
+  // Shutdown notice: shown on every page load
+  (() => {
+    const modal = document.getElementById('noticeModal');
+    const bar = document.getElementById('noticeBar');
+    const close = () => modal.classList.remove('open');
+    modal.classList.add('open');
+    document.getElementById('noticeOk').addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    document.getElementById('noticeOk').focus();
+    if (bar) {
+      const header = document.querySelector('header');
+      const place = () => { header.style.top = bar.offsetHeight + 'px'; };
+      place(); window.addEventListener('resize', place);
+      window.addEventListener('gsmp:language', place);
+    }
+  })();
 </script>
 <script src="i18n.js"></script>
 </body>

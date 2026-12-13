@@ -22,16 +22,27 @@
 
   const LANGS = {
     en: {
+    "notice.kicker": "Important announcement",
+    "notice.title": "Server shutdown notice",
+    "notice.body": "The server is shutting down as of September 1, 2026. Thank you to everyone who played and made this world what it was.",
+    "notice.ok": "Continue to site",
+    "notice.kicker2": "Notice:",
+    "notice.bar": "The server is shutting down as of September 1, 2026. Thank you to everyone who played!",
       "ui.nav": "Toggle navigation",
       "ui.closecrypto": "Close crypto details",
       "ui.home": "gSMP home",
-      "ui.copied": "✅ Copied!",
       "ui.language": "Language",
       "title.home": "gSMP - A Free, No Pay-to-Win Minecraft SMP",
       "title.donate": "Donate to gSMP",
       "desc.home": "gSMP is a free-to-play, vanilla-inspired Minecraft SMP with zero pay-to-win, run on high-end hardware and funded entirely by the owner. Everyone is welcome."
     },
     pl: {
+      "notice.kicker": "Ważne ogłoszenie",
+      "notice.title": "Zamknięcie serwera",
+      "notice.body": "Serwer zostaje zamknięty z dniem 1 września 2026. Dziękujemy wszystkim, którzy grali i tworzyli ten świat.",
+      "notice.ok": "Przejdź do strony",
+      "notice.kicker2": "Uwaga:",
+      "notice.bar": "Serwer zostaje zamknięty z dniem 1 września 2026. Dziękujemy wszystkim za wspólną grę!",
       "nav.home": "Start",
       "nav.about": "O serwerze",
       "nav.features": "Funkcje",
@@ -42,8 +53,6 @@
       "pill.lgbtq": "Przyjazny LGBTQ+",
       "pill.online": "Serwer online",
       "hero.tagline": "SMP inspirowany vanillą, ale zbudowany inaczej. <strong>W 100% darmowy</strong>, <strong>bez pay-to-win</strong> i w całości prowadzony przez społeczność.",
-      "hero.ip": "IP serwera · Java Edition",
-      "hero.copy": "📋 Kopiuj IP",
       "hero.discord": "💬 Dołącz do Discorda",
       "about.eyebrow": "O serwerze",
       "about.title": "To nie jest zwykły SMP",
@@ -113,7 +122,6 @@
       "foot.support": "Wsparcie",
       "foot.rules": "Zasady",
       "foot.contact": "Kontakt",
-      "foot.copy": "© 2025-2026 gSMP. IP serwera: play.nsmp.net",
       "foot.legal": "gSMP nie jest powiązany z Mojang Studios ani Microsoftem. Minecraft jest znakiem towarowym Mojang Synergies AB.",
       "dn.eyebrow": "Wesprzyj świat",
       "dn.h1": "Utrzymaj gSMP<br>online i pozwól mu rosnąć.",
@@ -148,13 +156,18 @@
       "ui.nav": "Przełącz nawigację",
       "ui.closecrypto": "Zamknij szczegóły krypto",
       "ui.home": "Strona główna gSMP",
-      "ui.copied": "✅ Skopiowano!",
       "ui.language": "Język",
       "title.home": "gSMP - Darmowy serwer Minecraft SMP bez pay-to-win",
       "title.donate": "Wesprzyj gSMP",
       "desc.home": "gSMP to darmowy serwer Minecraft SMP inspirowany vanillą, bez pay-to-win, działający na wydajnym sprzęcie i w całości finansowany przez właściciela. Każdy jest mile widziany."
     },
     ru: {
+      "notice.kicker": "Важное объявление",
+      "notice.title": "Закрытие сервера",
+      "notice.body": "Сервер закрывается с 1 сентября 2026 года. Спасибо всем, кто играл и сделал этот мир таким, каким он был.",
+      "notice.ok": "Перейти на сайт",
+      "notice.kicker2": "Внимание:",
+      "notice.bar": "Сервер закрывается с 1 сентября 2026 года. Спасибо всем, кто играл!",
       "nav.home": "Главная",
       "nav.about": "О сервере",
       "nav.features": "Возможности",
@@ -165,8 +178,6 @@
       "pill.lgbtq": "Дружелюбен к LGBTQ+",
       "pill.online": "Сервер онлайн",
       "hero.tagline": "SMP в духе ванильного Minecraft, но с особым подходом. <strong>Полностью бесплатный</strong>, <strong>без pay-to-win</strong> и целиком управляемый сообществом.",
-      "hero.ip": "IP сервера · Java Edition",
-      "hero.copy": "📋 Копировать IP",
       "hero.discord": "💬 Зайти в Discord",
       "about.eyebrow": "О сервере",
       "about.title": "Это не обычный SMP",
@@ -236,7 +247,6 @@
       "foot.support": "Поддержка",
       "foot.rules": "Правила",
       "foot.contact": "Контакты",
-      "foot.copy": "© 2025-2026 gSMP. IP сервера: play.nsmp.net",
       "foot.legal": "gSMP не связан с Mojang Studios или Microsoft. Minecraft - торговая марка Mojang Synergies AB.",
       "dn.eyebrow": "Поддержи мир",
       "dn.h1": "Помоги gSMP<br>работать и расти.",
@@ -271,7 +281,6 @@
       "ui.nav": "Переключить навигацию",
       "ui.closecrypto": "Закрыть данные о криптовалюте",
       "ui.home": "Главная страница gSMP",
-      "ui.copied": "✅ Скопировано!",
       "ui.language": "Язык",
       "title.home": "gSMP - бесплатный Minecraft SMP без pay-to-win",
       "title.donate": "Поддержать gSMP",
@@ -306,6 +315,7 @@
       el.setAttribute(attr, (LANGS[lang] && LANGS[lang][key]) || en);
     }));
     document.documentElement.lang = lang;
+    window.dispatchEvent(new Event('gsmp:language'));
     document.title = t('title.' + page, lang);
     const meta = document.querySelector('meta[name="description"]');
     if (meta && LANGS.en['desc.' + page]) meta.content = t('desc.' + page, lang);
