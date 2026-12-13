@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Donate to nSMP</title>
+<title>Donate to gSMP</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%236cad3f'/%3E%3Crect y='11' width='16' height='5' fill='%23866043'/%3E%3Crect y='11' width='16' height='1.5' fill='%234c7d2c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,40 +110,38 @@
 
   @media (max-width:860px){.nav-links{gap:16px;}.status-pill{display:none;}.support-grid{grid-template-columns:1fr;}}
   @media (max-width:600px){.nav-links{display:none;}.hero{min-height:620px; padding-top:140px;}.pixel-sun{right:8%; top:100px; transform:scale(.7);}.section{padding:70px 0;}.pledge-grid{grid-template-columns:1fr;}.footer-links{width:100%; justify-content:space-between;}.fund-card,.ways-card{padding:22px;}}
+
+  .lang-switch{position:relative;}
+  .lang-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--border-light);border-radius:var(--radius);background:var(--bg-panel-2);color:var(--text);font:600 12px var(--mono);cursor:pointer;}
+  .lang-btn:hover,.lang-btn[aria-expanded="true"]{border-color:var(--grass-bright);color:var(--grass-bright);}
+  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:300;min-width:150px;padding:6px;margin:0;list-style:none;background:var(--bg-panel);border:2px solid var(--border-light);box-shadow:6px 6px 0 rgba(0,0,0,.35);}
+  .lang-menu.open{display:block;}
+  .lang-menu button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 12px;border:0;background:none;color:var(--text);font:600 14px var(--body);text-align:left;cursor:pointer;}
+  .lang-menu button:hover{background:var(--bg-panel-2);color:var(--grass-bright);}
+  .lang-menu button[aria-checked="true"]{color:var(--grass-bright);}
+  .lang-menu button[aria-checked="true"]::after{content:"✓";}
 </style>
 <style>
-  .language-button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--border-light);border-radius:var(--radius);background:var(--bg-panel-2);color:var(--text);font:600 12px var(--mono);cursor:pointer;}
-  .language-button:hover{border-color:var(--grass-bright);color:var(--grass-bright);}
-  .language-modal{display:none;position:fixed;inset:0;z-index:300;place-items:center;padding:24px;background:rgba(10,10,13,.8);backdrop-filter:blur(6px);}
-  .language-modal.open{display:grid;}
-  .language-panel{width:min(430px,100%);padding:30px;background:var(--bg-panel);border:2px solid var(--border-light);box-shadow:8px 8px 0 rgba(0,0,0,.35);text-align:center;}
-  .language-kicker{margin-bottom:8px;color:var(--grass-bright);font:12px var(--mono);letter-spacing:2px;}
-  .language-panel h2{font-size:30px;margin-bottom:8px;}
-  .language-panel p{color:var(--text-muted);font-size:14px;margin-bottom:22px;}
-  .language-options{display:grid;gap:10px;}
-  .language-option{padding:13px;border:1px solid var(--border-light);background:var(--bg-panel-2);color:var(--text);font:600 15px var(--body);cursor:pointer;}
-  .language-option:hover{border-color:var(--grass-bright);color:var(--grass-bright);}
-  .language-close{margin-top:18px;border:0;background:none;color:var(--text-faint);font:12px var(--mono);cursor:pointer;}
-  .language-close:hover{color:var(--text);}
 </style>
 </head>
 <body data-page="donate">
 <header>
   <div class="wrap">
     <nav>
-      <a class="brand" href="index.html" aria-label="nSMP home">
+      <a class="brand" href="index.html" aria-label="gSMP home" data-i18n-attr="aria-label:ui.home">
         <div class="logo-slot" title="Drop your logo here">+</div>
-        <span class="brand-name">nSMP</span>
+        <span class="brand-name">gSMP</span>
       </a>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#community">Community</a></li>
-        <li><a href="#support" class="active">Donate</a></li>
+        <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+        <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+        <li><a href="index.html#community" data-i18n="nav.community">Community</a></li>
+        <li><a href="#support" class="active" data-i18n="nav.donate">Donate</a></li>
       </ul>
       <div style="display:flex; align-items:center; gap:14px;">
-        <div class="status-pill welcome-pill">LGBTQ+ Friendly</div>
-        <div class="status-pill"><span class="dot"></span> Server Online</div>
+        <div class="status-pill welcome-pill" data-i18n="pill.lgbtq">LGBTQ+ Friendly</div>
+        <div class="status-pill"><span class="dot"></span> <span data-i18n="pill.online">Server Online</span></div>
+        <div class="lang-switch" data-lang-switch></div>
       </div>
     </nav>
   </div>
@@ -154,44 +152,44 @@
     <div class="hero-sky"></div><div class="pixel-sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
     <div class="terrain terrain-back"></div><div class="terrain terrain-front"></div>
     <div class="wrap hero-content">
-      <div class="eyebrow">Support the world</div>
-      <h1>Keep nSMP<br>online and growing.</h1>
-      <p class="hero-copy">nSMP stays <strong>free to play</strong> and <strong>zero pay-to-win</strong>. We will never change that however optional support helps cover the real costs behind the world, from hardware to backups.</p>
-      <div class="hero-meta"><span class="meta-chip">100% optional</span><span class="meta-chip">No ranks or perks</span><span class="meta-chip">Built for the community</span></div>
+      <div class="eyebrow" data-i18n="dn.eyebrow">Support the world</div>
+      <h1 data-i18n="dn.h1">Keep gSMP<br>online and growing.</h1>
+      <p class="hero-copy" data-i18n="dn.copy">gSMP stays <strong>free to play</strong> and <strong>zero pay-to-win</strong>. We will never change that. However, optional support helps cover the real costs behind the world, from hardware to backups.</p>
+      <div class="hero-meta"><span class="meta-chip" data-i18n="dn.c1">100% optional</span><span class="meta-chip" data-i18n="dn.c2">No ranks or perks</span><span class="meta-chip" data-i18n="dn.c3">Built for the community</span></div>
     </div>
   </section>
 
   <section class="section" id="support">
     <div class="wrap">
-      <div class="section-head"><div class="eyebrow">Choose your support</div><h2 class="section-title">Every block helps.</h2><p class="section-sub">Pick the option that works for you. These are ready-to-connect placeholders for the payment links you want to use.</p></div>
+      <div class="section-head"><div class="eyebrow" data-i18n="dn.choose">Choose your support</div><h2 class="section-title" data-i18n="dn.every">Every block helps.</h2><p class="section-sub" data-i18n="dn.sub">Pick the option that works for you. These are ready-to-connect placeholders for the payment links you want to use.</p></div>
       <div class="support-grid">
         <article class="fund-card slot">
-          <span class="card-label">Where support goes</span><h2>Hardware & hosting</h2>
-          <p>Donations go toward keeping the server fast, reliable, backed up, and available to everyone.</p>
+          <span class="card-label" data-i18n="dn.label">Where support goes</span><h2 data-i18n="dn.hw">Hardware & hosting</h2>
+          <p data-i18n="dn.hwp">Donations go toward keeping the server fast, reliable, backed up, and available to everyone.</p>
         </article>
         <article class="ways-card slot">
-          <h2>Ways to donate</h2>
+          <h2 data-i18n="dn.ways">Ways to donate</h2>
           <div class="way-list">
-            <button class="way-item" type="button" data-modal="cryptoModal"><div class="way-icon">C</div><div><strong>Crypto</strong><span>View cryptocurrency addresses</span></div><span class="way-link">Open</span></button>
+            <button class="way-item" type="button" data-modal="cryptoModal"><div class="way-icon">C</div><div><strong data-i18n="dn.crypto">Crypto</strong><span data-i18n="dn.cryptod">View cryptocurrency addresses</span></div><span class="way-link" data-i18n="dn.open">Open</span></button>
           </div>
-          <p class="ways-note">More options coming soon.</p>
+          <p class="ways-note" data-i18n="dn.more">More options coming soon.</p>
         </article>
       </div>
     </div>
   </section>
 
   <section class="section" id="pledge">
-    <div class="wrap"><div class="section-head"><div class="eyebrow">The nSMP pledge</div><h2 class="section-title">Support without compromise.</h2><p class="section-sub">The server stays fair whether you donate or never spend a cent.</p></div>
-      <div class="pledge-grid"><article class="pledge-card slot"><div class="pledge-mark">01</div><h3>No gameplay advantages</h3><p>Donations never unlock ranks, items, commands, or any other edge in survival.</p></article><article class="pledge-card slot"><div class="pledge-mark">02</div><h3>Transparent spending</h3><p>Support is reserved for hosting, hardware, backups, and the costs of keeping nSMP online.</p></article><article class="pledge-card slot"><div class="pledge-mark">03</div><h3>Always optional</h3><p>Everyone gets the same experience. Your time, builds, and presence matter just as much.</p></article></div>
+    <div class="wrap"><div class="section-head"><div class="eyebrow" data-i18n="dn.pledge">The gSMP pledge</div><h2 class="section-title" data-i18n="dn.nocomp">Support without compromise.</h2><p class="section-sub" data-i18n="dn.nocompsub">The server stays fair whether you donate or never spend a cent.</p></div>
+      <div class="pledge-grid"><article class="pledge-card slot"><div class="pledge-mark">01</div><h3 data-i18n="dn.p1t">No gameplay advantages</h3><p data-i18n="dn.p1">Donations never unlock ranks, items, commands, or any other edge in survival.</p></article><article class="pledge-card slot"><div class="pledge-mark">02</div><h3 data-i18n="dn.p2t">Transparent spending</h3><p data-i18n="dn.p2">Support is reserved for hosting, hardware, backups, and the costs of keeping gSMP online.</p></article><article class="pledge-card slot"><div class="pledge-mark">03</div><h3 data-i18n="dn.p3t">Always optional</h3><p data-i18n="dn.p3">Everyone gets the same experience. Your time, builds, and presence matter just as much.</p></article></div>
     </div>
   </section>
 </main>
 
 <div class="modal" id="cryptoModal" role="dialog" aria-modal="true" aria-labelledby="cryptoTitle">
-  <div class="modal-panel"><div class="modal-head"><div><div class="modal-kicker">Placeholder addresses</div><h2 id="cryptoTitle">Crypto</h2></div><button class="modal-close" type="button" aria-label="Close crypto details">x</button></div><div class="detail-list"><div class="detail-row"><strong>Bitcoin (BTC)</strong><code>YOUR_BITCOIN_ADDRESS_HERE</code></div><div class="detail-row"><strong>Ethereum (ETH)</strong><code>YOUR_ETHEREUM_ADDRESS_HERE</code></div><div class="detail-row"><strong>Litecoin (LTC)</strong><code>YOUR_LITECOIN_ADDRESS_HERE</code></div><div class="detail-row"><strong>USDT</strong><code>YOUR_USDT_ADDRESS_HERE</code></div></div><p class="modal-foot">Replace these placeholders with verified wallet addresses before accepting donations.</p></div>
+  <div class="modal-panel"><div class="modal-head"><div><div class="modal-kicker" data-i18n="dn.mk">Placeholder addresses</div><h2 id="cryptoTitle" data-i18n="dn.crypto">Crypto</h2></div><button class="modal-close" type="button" aria-label="Close crypto details" data-i18n-attr="aria-label:ui.closecrypto">x</button></div><div class="detail-list"><div class="detail-row"><strong>Bitcoin (BTC)</strong><code>YOUR_BITCOIN_ADDRESS_HERE</code></div><div class="detail-row"><strong>Ethereum (ETH)</strong><code>YOUR_ETHEREUM_ADDRESS_HERE</code></div><div class="detail-row"><strong>Litecoin (LTC)</strong><code>YOUR_LITECOIN_ADDRESS_HERE</code></div><div class="detail-row"><strong>USDT</strong><code>YOUR_USDT_ADDRESS_HERE</code></div></div><p class="modal-foot" data-i18n="dn.mf">Replace these placeholders with verified wallet addresses before accepting donations.</p></div>
 </div>
 
-<footer><div class="wrap"><div class="footer-row"><div><div class="brand"><div class="logo-slot" style="width:34px;height:34px;font-size:14px;">+</div><span class="brand-name" style="font-size:16px;">nSMP</span></div><p class="footer-copy">A free, vanilla-inspired SMP with zero pay-to-win. Funded by one person, open to everyone.</p><p class="footer-welcome">LGBTQ+ friendly. Everyone belongs here.</p></div><div class="footer-links"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="https://discord.gg/QTy3gwUBMX">Discord</a></div></div><div class="footer-bottom">© 2026 nSMP. Not affiliated with Mojang Studios or Microsoft.</div></div></footer>
+<footer><div class="wrap"><div class="footer-row"><div><div class="brand"><div class="logo-slot" style="width:34px;height:34px;font-size:14px;">+</div><span class="brand-name" style="font-size:16px;">gSMP</span></div><p class="footer-copy" data-i18n="dn.fcopy">A free, vanilla-inspired SMP with zero pay-to-win. Funded by one person, open to everyone.</p><p class="footer-welcome" data-i18n="foot.welcome">LGBTQ+ friendly. Everyone belongs here.</p></div><div class="footer-links"><a href="index.html" data-i18n="nav.home">Home</a><a href="index.html#about" data-i18n="nav.about">About</a><a href="https://discord.gg/QTy3gwUBMX">Discord</a></div></div><div class="footer-bottom" data-i18n="dn.fbot">© 2026 gSMP. Not affiliated with Mojang Studios or Microsoft.</div></div></footer>
 <script>
   const modalButtons = document.querySelectorAll('[data-modal]');
   const modals = document.querySelectorAll('.modal');
