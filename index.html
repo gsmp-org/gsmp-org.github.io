@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>nSMP - A Free, No Pay-to-Win Minecraft SMP</title>
-<meta name="description" content="nSMP is a free-to-play, vanilla-inspired Minecraft SMP with zero pay-to-win, run on high-end hardware and funded entirely by the owner. Everyone is welcome.">
+<title>gSMP - A Free, No Pay-to-Win Minecraft SMP</title>
+<meta name="description" content="gSMP is a free-to-play, vanilla-inspired Minecraft SMP with zero pay-to-win, run on high-end hardware and funded entirely by the owner. Everyone is welcome.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%236cad3f'/%3E%3Crect y='11' width='16' height='5' fill='%23866043'/%3E%3Crect y='11' width='16' height='1.5' fill='%234c7d2c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -460,21 +460,18 @@
     .cta-row{flex-direction:column; align-items:stretch;}
     .server-card{flex-direction:column; align-items:stretch;}
   }
+
+  .lang-switch{position:relative;}
+  .lang-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--border-light);border-radius:var(--radius);background:var(--bg-panel-2);color:var(--text);font:600 12px var(--mono);cursor:pointer;}
+  .lang-btn:hover,.lang-btn[aria-expanded="true"]{border-color:var(--grass-bright);color:var(--grass-bright);}
+  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:300;min-width:150px;padding:6px;margin:0;list-style:none;background:var(--bg-panel);border:2px solid var(--border-light);box-shadow:6px 6px 0 rgba(0,0,0,.35);}
+  .lang-menu.open{display:block;}
+  .lang-menu button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 12px;border:0;background:none;color:var(--text);font:600 14px var(--body);text-align:left;cursor:pointer;}
+  .lang-menu button:hover{background:var(--bg-panel-2);color:var(--grass-bright);}
+  .lang-menu button[aria-checked="true"]{color:var(--grass-bright);}
+  .lang-menu button[aria-checked="true"]::after{content:"✓";}
 </style>
 <style>
-  .language-button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--border-light);border-radius:var(--radius);background:var(--bg-panel-2);color:var(--text);font:600 12px var(--mono);cursor:pointer;}
-  .language-button:hover{border-color:var(--grass-bright);color:var(--grass-bright);}
-  .language-modal{display:none;position:fixed;inset:0;z-index:300;place-items:center;padding:24px;background:rgba(10,10,13,.8);backdrop-filter:blur(6px);}
-  .language-modal.open{display:grid;}
-  .language-panel{width:min(430px,100%);padding:30px;background:var(--bg-panel);border:2px solid var(--border-light);box-shadow:8px 8px 0 rgba(0,0,0,.35);text-align:center;}
-  .language-kicker{margin-bottom:8px;color:var(--grass-bright);font:12px var(--mono);letter-spacing:2px;}
-  .language-panel h2{font-size:30px;margin-bottom:8px;}
-  .language-panel p{color:var(--text-muted);font-size:14px;margin-bottom:22px;}
-  .language-options{display:grid;gap:10px;}
-  .language-option{padding:13px;border:1px solid var(--border-light);background:var(--bg-panel-2);color:var(--text);font:600 15px var(--body);cursor:pointer;}
-  .language-option:hover{border-color:var(--grass-bright);color:var(--grass-bright);}
-  .language-close{margin-top:18px;border:0;background:none;color:var(--text-faint);font:12px var(--mono);cursor:pointer;}
-  .language-close:hover{color:var(--text);}
 </style>
 </head>
 <body data-page="home">
@@ -484,19 +481,20 @@
     <nav>
       <div class="brand">
         <div class="logo-slot" aria-label="Placeholder for your server logo" title="Drop your logo here">+</div>
-        <span class="brand-name">nSMP</span>
+        <span class="brand-name">gSMP</span>
       </div>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#economy">Economy</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#donate">Donate</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#features" data-i18n="nav.features">Features</a></li>
+        <li><a href="#economy" data-i18n="nav.economy">Economy</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+        <li><a href="#donate" data-i18n="nav.donate">Donate</a></li>
       </ul>
       <div style="display:flex; align-items:center; gap:14px;">
-        <div class="status-pill welcome-pill">LGBTQ+ Friendly</div>
-        <div class="status-pill"><span class="dot"></span> Server Online</div>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+        <div class="status-pill welcome-pill" data-i18n="pill.lgbtq">LGBTQ+ Friendly</div>
+        <div class="status-pill"><span class="dot"></span> <span data-i18n="pill.online">Server Online</span></div>
+        <div class="lang-switch" data-lang-switch></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" data-i18n-attr="aria-label:ui.nav">☰</button>
       </div>
     </nav>
   </div>
@@ -530,17 +528,17 @@
 
   <div class="hero-content">
     <div class="wrap">
-      <h1 class="hero-title">nSMP</h1>
-      <p class="hero-tagline">A vanilla-inspired SMP, built different. <strong>100% free to play</strong>, <strong>zero pay-to-win</strong> and fully community-ran.</p>
+      <h1 class="hero-title">gSMP</h1>
+      <p class="hero-tagline" data-i18n="hero.tagline">A vanilla-inspired SMP, built different. <strong>100% free to play</strong>, <strong>zero pay-to-win</strong> and fully community-ran.</p>
 
       <div class="server-card">
         <div class="ip-block">
-          <span class="ip-label">Server IP · Java Edition</span>
+          <span class="ip-label" data-i18n="hero.ip">Server IP · Java Edition</span>
           <span class="ip-value" id="ipValue">nsmp.nietzschean.net</span>
         </div>
         <div class="cta-row" style="margin-left:auto;">
-          <button class="btn btn-primary" id="copyBtn">📋 Copy IP</button>
-          <a href="https://discord.gg/QTy3gwUBMX" class="btn btn-outline">💬 Join Discord</a>
+          <button class="btn btn-primary" id="copyBtn" data-i18n="hero.copy">📋 Copy IP</button>
+          <a href="https://discord.gg/QTy3gwUBMX" class="btn btn-outline" data-i18n="hero.discord">💬 Join Discord</a>
         </div>
       </div>
     </div>
@@ -552,19 +550,19 @@
   <div class="wrap">
     <div class="about-grid">
       <div class="reveal">
-        <div class="eyebrow">About the server</div>
-        <h2 class="section-title">Not your typical SMP</h2>
+        <div class="eyebrow" data-i18n="about.eyebrow">About the server</div>
+        <h2 class="section-title" data-i18n="about.title">Not your typical SMP</h2>
         <div class="about-copy">
-          <p>nSMP started with one simple idea: a real vanilla-style survival server shouldn't need to charge players to stay online. No rank shops, no cosmetics locked behind a paywall, no "supporter" perks that give anyone an edge in the game. Every advantage on nSMP is earned by playing - never bought.</p>
-          <p>The whole server runs on high-end hardware and is paid for entirely by the owner. That means fewer decisions made to squeeze money out of players, and more decisions made because they're good for the world and the community living in it.</p>
-          <p>Whether you're a first-time survivalist or you've been playing since alpha, brand new to the server or a returning veteran - there's a place for you here. <strong style="color:var(--text)">Everyone is welcome.</strong></p>
+          <p data-i18n="about.p1">gSMP started with one simple idea: a real vanilla-style survival server shouldn't need to charge players to stay online. No rank shops, no cosmetics locked behind a paywall, no "supporter" perks that give anyone an edge in the game. Every advantage on gSMP is earned by playing - never bought.</p>
+          <p data-i18n="about.p2">The whole server runs on high-end hardware and is paid for entirely by the owner. That means fewer decisions made to squeeze money out of players, and more decisions made because they're good for the world and the community living in it.</p>
+          <p data-i18n="about.p3">Whether you're a first-time survivalist or you've been playing since alpha, brand new to the server or a returning veteran - there's a place for you here. <strong style="color:var(--text)">Everyone is welcome.</strong></p>
         </div>
         <div class="badge-row">
-          <span class="badge gr">✓ 100% Free to Play</span>
-          <span class="badge gr">✓ No Pay-to-Win, Ever</span>
-          <span class="badge cy">⚙ High-End Hardware</span>
-          <span class="badge gd">♥ Solo-Funded</span>
-          <span class="badge">🌍 Everyone Welcome</span>
+          <span class="badge gr" data-i18n="badge.free">✓ 100% Free to Play</span>
+          <span class="badge gr" data-i18n="badge.nop2w">✓ No Pay-to-Win, Ever</span>
+          <span class="badge cy" data-i18n="badge.hw">⚙ High-End Hardware</span>
+          <span class="badge gd" data-i18n="badge.solo">♥ Solo-Funded</span>
+          <span class="badge" data-i18n="badge.welcome">🌍 Everyone Welcome</span>
         </div>
       </div>
       <div class="mini-scene reveal">
@@ -580,47 +578,47 @@
 <section class="section" id="features">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow">Gameplay</div>
-      <h2 class="section-title">Vanilla at heart, with the essentials built in</h2>
-      <p class="section-sub">nSMP keeps the core Minecraft experience intact and layers in the quality-of-life commands every good SMP needs - nothing more, nothing that breaks the game.</p>
+      <div class="eyebrow" data-i18n="feat.eyebrow">Gameplay</div>
+      <h2 class="section-title" data-i18n="feat.title">Vanilla at heart, with the essentials built in</h2>
+      <p class="section-sub" data-i18n="feat.sub">gSMP keeps the core Minecraft experience intact and layers in the quality-of-life commands every good SMP needs - nothing more, nothing that breaks the game.</p>
     </div>
 
     <div class="feature-grid">
       <div class="feature-card slot reveal">
         <div class="feature-icon">➹</div>
-        <h3>Random Teleport</h3>
+        <h3 data-i18n="feat.rtp.t">Random Teleport</h3>
         <span class="cmd-line"><code>/rtp</code></span>
-        <p>Drop yourself into fresh, unclaimed terrain any time you need a new spot to build, mine, or just get away from spawn.</p>
+        <p data-i18n="feat.rtp.p">Drop yourself into fresh, unclaimed terrain any time you need a new spot to build, mine, or just get away from spawn.</p>
       </div>
       <div class="feature-card slot reveal">
         <div class="feature-icon">⇄</div>
-        <h3>Teleport Requests</h3>
+        <h3 data-i18n="feat.tpa.t">Teleport Requests</h3>
         <span class="cmd-line"><code>/tpa</code></span>
-        <p>Send a request to any player online and meet up instantly the moment they accept. No more running across the map.</p>
+        <p data-i18n="feat.tpa.p">Send a request to any player online and meet up instantly the moment they accept. No more running across the map.</p>
       </div>
       <div class="feature-card slot reveal">
         <div class="feature-icon">⚒</div>
-        <h3>Server Auction House</h3>
+        <h3 data-i18n="feat.auc.t">Server Auction House</h3>
         <span class="cmd-line"><code>/auction</code></span>
-        <p>List items server-wide and let other players bid on them. A fair, public marketplace - no sketchy third-party trades.</p>
+        <p data-i18n="feat.auc.p">List items server-wide and let other players bid on them. A fair, public marketplace - no sketchy third-party trades.</p>
       </div>
       <div class="feature-card slot reveal">
         <div class="feature-icon">⛁</div>
-        <h3>Player & Server Shop</h3>
+        <h3 data-i18n="feat.shop.t">Player & Server Shop</h3>
         <span class="cmd-line"><code>/shop</code></span>
-        <p>Buy and sell server-stocked items at fair, regulated prices whenever you like - all backed by in-game currency you earn.</p>
+        <p data-i18n="feat.shop.p">Buy and sell server-stocked items at fair, regulated prices whenever you like - all backed by in-game currency you earn.</p>
       </div>
       <div class="feature-card slot reveal">
         <div class="feature-icon">🌱</div>
-        <h3>Vanilla-First World</h3>
+        <h3 data-i18n="feat.van.t">Vanilla-First World</h3>
         <span class="cmd-line"><code>survival</code></span>
-        <p>No custom items, no gimmicky plugins changing how the game plays - just Minecraft, with the rough multiplayer edges smoothed out.</p>
+        <p data-i18n="feat.van.p">No custom items, no gimmicky plugins changing how the game plays - just Minecraft, with the rough multiplayer edges smoothed out.</p>
       </div>
       <div class="feature-card slot reveal">
         <div class="feature-icon">⛨</div>
-        <h3>Fair by Design</h3>
+        <h3 data-i18n="feat.fair.t">Fair by Design</h3>
         <span class="cmd-line"><code>no p2w</code></span>
-        <p>Every command and feature above is available to every player equally. Nothing on this list is ever sold for real money.</p>
+        <p data-i18n="feat.fair.p">Every command and feature above is available to every player equally. Nothing on this list is ever sold for real money.</p>
       </div>
     </div>
   </div>
@@ -630,30 +628,30 @@
 <section class="section" id="economy">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow">Player Economy</div>
-      <h2 class="section-title">An in-game economy, without the pay-to-win</h2>
-      <p class="section-sub">nSMP's economy runs entirely on currency and items earned through gameplay - never on real money. Here's how the two systems work together.</p>
+      <div class="eyebrow" data-i18n="eco.eyebrow">Player Economy</div>
+      <h2 class="section-title" data-i18n="eco.title">An in-game economy, without the pay-to-win</h2>
+      <p class="section-sub" data-i18n="eco.sub">gSMP's economy runs entirely on currency and items earned through gameplay - never on real money. Here's how the two systems work together.</p>
     </div>
 
     <div class="economy-grid">
       <div class="economy-card slot reveal">
         <span class="tag">/shop</span>
-        <h3>Server Shop</h3>
-        <p>A serverside shop stocked with core items at fixed, regulated prices, so the market never gets out of hand.</p>
+        <h3 data-i18n="eco.shop.t">Server Shop</h3>
+        <p data-i18n="eco.shop.p">A serverside shop stocked with core items at fixed, regulated prices, so the market never gets out of hand.</p>
         <ul>
-          <li>Buy and sell serverside items any time, no auction needed</li>
-          <li>Prices are managed to stay fair for new and veteran players alike</li>
-          <li>Great for quick restocks between building or mining sessions</li>
+          <li data-i18n="eco.shop.l1">Buy and sell serverside items any time, no auction needed</li>
+          <li data-i18n="eco.shop.l2">Prices are managed to stay fair for new and veteran players alike</li>
+          <li data-i18n="eco.shop.l3">Great for quick restocks between building or mining sessions</li>
         </ul>
       </div>
       <div class="economy-card slot reveal">
         <span class="tag">/auction</span>
-        <h3>Auction House</h3>
-        <p>A server-wide auction system for the items your shop run doesn't cover - rare drops, stacked loot, or anything worth more to the right buyer.</p>
+        <h3 data-i18n="eco.auc.t">Auction House</h3>
+        <p data-i18n="eco.auc.p">A server-wide auction system for the items your shop run doesn't cover - rare drops, stacked loot, or anything worth more to the right buyer.</p>
         <ul>
-          <li>List an item and let players bid what it's actually worth to them</li>
-          <li>Everything is visible to the whole server - fully transparent</li>
-          <li>Currency earned in-game only - nothing here is bought with real money</li>
+          <li data-i18n="eco.auc.l1">List an item and let players bid what it's actually worth to them</li>
+          <li data-i18n="eco.auc.l2">Everything is visible to the whole server - fully transparent</li>
+          <li data-i18n="eco.auc.l3">Currency earned in-game only - nothing here is bought with real money</li>
         </ul>
       </div>
     </div>
@@ -664,41 +662,41 @@
 <section class="section" id="gallery">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="eyebrow">Gallery</div>
-      <h2 class="section-title">A world worth exploring</h2>
-      <p class="section-sub">A few pictures showcasing the lobby of nSMP - COMING SOON!</p>
+      <div class="eyebrow" data-i18n="nav.gallery">Gallery</div>
+      <h2 class="section-title" data-i18n="gal.title">A world worth exploring</h2>
+      <p class="section-sub" data-i18n="gal.sub">A few pictures showcasing the lobby of gSMP - COMING SOON!</p>
     </div>
 
     <div class="gallery-grid">
       <div class="gallery-tile g1 reveal">
         <div class="terrain g-back"></div>
         <div class="terrain g-front"></div>
-        <span class="tile-tag">COMING SOON</span>
+        <span class="tile-tag" data-i18n="gal.soon">COMING SOON</span>
       </div>
       <div class="gallery-tile g2 reveal">
         <div class="terrain g-back"></div>
         <div class="terrain g-front"></div>
-        <span class="tile-tag">COMING SOON</span>
+        <span class="tile-tag" data-i18n="gal.soon">COMING SOON</span>
       </div>
       <div class="gallery-tile g3 reveal">
         <div class="terrain g-back"></div>
         <div class="terrain g-front"></div>
-        <span class="tile-tag">COMING SOON</span>
+        <span class="tile-tag" data-i18n="gal.soon">COMING SOON</span>
       </div>
       <div class="gallery-tile g4 reveal">
         <div class="terrain g-back"></div>
         <div class="terrain g-front"></div>
-        <span class="tile-tag">COMING SOON</span>
+        <span class="tile-tag" data-i18n="gal.soon">COMING SOON</span>
       </div>
       <div class="gallery-tile g5 reveal">
         <div class="terrain g-back"></div>
         <div class="terrain g-front"></div>
-        <span class="tile-tag">COMING SOON</span>
+        <span class="tile-tag" data-i18n="gal.soon">COMING SOON</span>
       </div>
       <div class="gallery-tile g6 reveal">
         <div class="terrain g-back"></div>
         <div class="terrain g-front"></div>
-        <span class="tile-tag">COMING SOON</span>
+        <span class="tile-tag" data-i18n="gal.soon">COMING SOON</span>
       </div>
     </div>
   </div>
@@ -709,22 +707,22 @@
   <div class="wrap">
     <div class="community-grid">
       <div class="reveal">
-        <div class="eyebrow">Community</div>
-        <h2 class="section-title">Everyone's welcome</h2>
-        <p style="color:var(--text-muted); font-size:16.5px; margin-bottom:16px;">New to Minecraft, coming back after years away, or a redstone veteran who's seen it all - nSMP is built to be a place anyone can drop into and feel at home. No gatekeeping, no elitism, just a community building a world together.</p>
-        <p style="color:var(--text-muted); font-size:16.5px;">Bring a friend, join solo, ask questions in chat - someone will always point you in the right direction.</p>
+        <div class="eyebrow" data-i18n="nav.community">Community</div>
+        <h2 class="section-title" data-i18n="com.title">Everyone's welcome</h2>
+        <p style="color:var(--text-muted); font-size:16.5px; margin-bottom:16px;" data-i18n="com.p1">New to Minecraft, coming back after years away, or a redstone veteran who's seen it all - gSMP is built to be a place anyone can drop into and feel at home. No gatekeeping, no elitism, just a community building a world together.</p>
+        <p style="color:var(--text-muted); font-size:16.5px;" data-i18n="com.p2">Bring a friend, join solo, ask questions in chat - someone will always point you in the right direction.</p>
       </div>
       <div class="chat-log reveal">
-        <span class="join">→ Steve joined the game</span><br>
-        <span class="name">Alex:</span> <span class="msg">anyone free to help finish the bridge near spawn?</span><br>
-        <span class="name">Jordan:</span> <span class="msg">welcome Steve! grab some gear from the starter kit</span><br>
+        <span class="join" data-i18n="chat.j1">→ Steve joined the game</span><br>
+        <span class="name">Alex:</span> <span class="msg" data-i18n="chat.m1">anyone free to help finish the bridge near spawn?</span><br>
+        <span class="name">Jordan:</span> <span class="msg" data-i18n="chat.m2">welcome Steve! grab some gear from the starter kit</span><br>
         <span class="sep"></span>
-        <span class="join">→ Notch joined the game</span><br>
-        <span class="name">Notch:</span> <span class="msg">this build is actually insane, who made it</span><br>
-        <span class="name">Jordan:</span> <span class="msg">community project, took like 3 weekends lol</span><br>
+        <span class="join" data-i18n="chat.j2">→ Notch joined the game</span><br>
+        <span class="name">Notch:</span> <span class="msg" data-i18n="chat.m3">this build is actually insane, who made it</span><br>
+        <span class="name">Jordan:</span> <span class="msg" data-i18n="chat.m4">community project, took like 3 weekends lol</span><br>
         <span class="sep"></span>
-        <span class="name">Alex:</span> <span class="msg">check /shop, restocked diamonds this morning</span><br>
-        <span class="join">→ Robin joined the game</span>
+        <span class="name">Alex:</span> <span class="msg" data-i18n="chat.m5">check /shop, restocked diamonds this morning</span><br>
+        <span class="join" data-i18n="chat.j3">→ Robin joined the game</span>
       </div>
     </div>
   </div>
@@ -733,19 +731,19 @@
 <!-- ---------- DONATE ---------- -->
 <section class="section" id="donate">
   <div class="wrap donate-inner">
-    <div class="eyebrow">Keep the server running</div>
-    <h2 class="section-title">Support nSMP</h2>
-    <p>nSMP is entirely self-funded by the owner - no player has ever paid for an advantage, and that's never going to change. But high-end hardware, hosting, backups, and day-to-day management cost real money every month. If you'd like to help cover those costs, it's always appreciated. It's never required.</p>
+    <div class="eyebrow" data-i18n="don.eyebrow">Keep the server running</div>
+    <h2 class="section-title" data-i18n="don.title">Support gSMP</h2>
+    <p data-i18n="don.p">gSMP is entirely self-funded by the owner - no player has ever paid for an advantage, and that's never going to change. But high-end hardware, hosting, backups, and day-to-day management cost real money every month. If you'd like to help cover those costs, it's always appreciated. It's never required.</p>
 
     <div class="pledge-badges">
-      <div class="pledge-badge">💰 100% goes to server & hosting costs</div>
-      <div class="pledge-badge">🛡 No ranks, no perks, no pay-to-win</div>
-      <div class="pledge-badge">♥ Purely optional - just gratitude in return</div>
+      <div class="pledge-badge" data-i18n="don.b1">💰 100% goes to server & hosting costs</div>
+      <div class="pledge-badge" data-i18n="don.b2">🛡 No ranks, no perks, no pay-to-win</div>
+      <div class="pledge-badge" data-i18n="don.b3">♥ Purely optional - just gratitude in return</div>
     </div>
 
     <div class="donate-actions">
-      <a href="donate.html" class="btn btn-gold">💛 Donate to nSMP</a>
-      <a href="#about" class="btn btn-outline">Read our no-P2W pledge</a>
+      <a href="donate.html" class="btn btn-gold" data-i18n="don.btn">💛 Donate to gSMP</a>
+      <a href="#about" class="btn btn-outline" data-i18n="don.pledge">Read our no-P2W pledge</a>
     </div>
   </div>
 </section>
@@ -757,35 +755,35 @@
       <div>
         <div class="brand" style="margin-bottom:14px;">
           <div class="logo-slot" style="width:34px; height:34px; font-size:14px;">+</div>
-          <span class="brand-name" style="font-size:16px;">nSMP</span>
+          <span class="brand-name" style="font-size:16px;">gSMP</span>
         </div>
-        <p style="color:var(--text-faint); font-size:13.5px; max-width:280px;">A free, vanilla-inspired SMP with zero pay-to-win, always open to everyone.</p>
-        <p class="footer-welcome">LGBTQ+ friendly. Everyone belongs here.</p>
+        <p style="color:var(--text-faint); font-size:13.5px; max-width:280px;" data-i18n="foot.tag">A free, vanilla-inspired SMP with zero pay-to-win, always open to everyone.</p>
+        <p class="footer-welcome" data-i18n="foot.welcome">LGBTQ+ friendly. Everyone belongs here.</p>
       </div>
       <div class="footer-links">
         <div class="footer-col">
-          <h4>Server</h4>
-          <a href="#about">About</a>
-          <a href="#features">Features</a>
-          <a href="#economy">Economy</a>
+          <h4 data-i18n="foot.server">Server</h4>
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#features" data-i18n="nav.features">Features</a>
+          <a href="#economy" data-i18n="nav.economy">Economy</a>
         </div>
         <div class="footer-col">
-          <h4>Community</h4>
-          <a href="#gallery">Gallery</a>
-          <a href="#community">Community</a>
+          <h4 data-i18n="nav.community">Community</h4>
+          <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+          <a href="#community" data-i18n="nav.community">Community</a>
           <a href="#">Discord</a>
         </div>
         <div class="footer-col">
-          <h4>Support</h4>
-          <a href="#donate">Donate</a>
-          <a href="#">Rules</a>
-          <a href="#">Contact</a>
+          <h4 data-i18n="foot.support">Support</h4>
+          <a href="#donate" data-i18n="nav.donate">Donate</a>
+          <a href="#" data-i18n="foot.rules">Rules</a>
+          <a href="#" data-i18n="foot.contact">Contact</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025-2026 nSMP. Server IP: play.nsmp.net</span>
-      <span>nSMP is not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</span>
+      <span data-i18n="foot.copy">© 2025-2026 gSMP. Server IP: play.nsmp.net</span>
+      <span data-i18n="foot.legal">gSMP is not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</span>
     </div>
   </div>
 </footer>
@@ -817,9 +815,9 @@
       document.execCommand('copy');
       document.body.removeChild(ta);
     }
-    const original = copyBtn.textContent;
-    copyBtn.textContent = '✅ Copied!';
-    setTimeout(() => copyBtn.textContent = original, 1800);
+    copyBtn.textContent = window.gsmpI18n.t('ui.copied');
+    clearTimeout(copyBtn._t);
+    copyBtn._t = setTimeout(() => window.gsmpI18n.apply(), 1800);
   });
 
   // Scroll reveal
